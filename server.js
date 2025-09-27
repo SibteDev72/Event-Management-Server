@@ -1,13 +1,14 @@
 const express = require("express");
 const cors = require("cors");
 const middlewares = require("./middlewares");
+require("dotenv").config();
 
 // Database
 require("./database/Database");
 
 const app = express();
 // PORT
-const PORT = 8000;
+const PORT = process.env.PORT;
 
 // Enable CORS for all origins
 app.use(cors());
@@ -18,7 +19,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(middlewares.ReqResLogs("logs.txt"));
 
 // Set Secret Key for JWT
-app.set("secretKey", "EventManagementApp");
+app.set("secretKey", process.env.SECRET_KEY);
 
 // Routes
 const UserRouter = require("./routes/User");
